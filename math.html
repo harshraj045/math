@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Math Expression Evaluator</title>
+</head>
+<body>
+  <h2>Math Expression Evaluator</h2>
+  
+  <!-- Input field for user -->
+  <input type="text" id="expr" placeholder="Type math expression like 2+3*4">
+  <button onclick="calculate()">Evaluate</button>
+  
+  <p id="result"></p>
+
+  <script>
+    // Function to evaluate the expression
+    function calculate() {
+      let input = document.getElementById("expr").value;
+      let res;
+
+      try {
+        // eval() directly calculates the string as JavaScript
+        res = eval(input);  
+        document.getElementById("result").innerText = "Result: " + res;
+      } catch (err) {
+        // if expression is wrong
+        document.getElementById("result").innerText = "Invalid Expression!";
+      }
+    }
+  </script>
+</body>
+</html>
